@@ -1,0 +1,437 @@
+/* AWS re:Invent 2026 Notes — Custom VitePress Theme */
+
+:root {
+  /* Tier 1–2: Accessible AWS-inspired brand tokens (Light mode: >= 4.5:1 on white) */
+  --vp-c-brand-1: #b85d00;
+  --vp-c-brand-2: #9a4c00;
+  --vp-c-brand-3: #d96b00;
+  --vp-c-brand-soft: color-mix(in oklab, #ff9900 14%, transparent);
+
+  --reinvent-accent: #0e7490;
+  --reinvent-accent-soft: color-mix(in oklab, #0e7490 12%, transparent);
+  --reinvent-surface: var(--vp-c-bg-soft);
+  --reinvent-border: var(--vp-c-divider);
+  --reinvent-card-radius: 14px;
+
+  /* Hero styling */
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #c25e00 10%, #ea580c 52%, #0e7490 100%);
+  --vp-home-hero-image-background-image: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in oklab, #ff9900 28%, transparent) 0%,
+    color-mix(in oklab, #0e7490 18%, transparent) 55%,
+    transparent 75%
+  );
+  --vp-home-hero-image-filter: blur(44px);
+
+  /* Brand button contrast (high contrast dark text on warm amber or white on deep amber) */
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: #ffffff;
+  --vp-button-brand-bg: #b85d00;
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-hover-text: #ffffff;
+  --vp-button-brand-hover-bg: #9a4c00;
+  --vp-button-brand-active-border: transparent;
+  --vp-button-brand-active-text: #ffffff;
+  --vp-button-brand-active-bg: #7c3d00;
+}
+
+.dark {
+  --vp-c-bg: #0e131b;
+  --vp-c-bg-alt: #0a0e14;
+  --vp-c-bg-elv: #151c27;
+  --vp-c-bg-soft: #141b25;
+  --vp-c-divider: #263143;
+
+  --vp-c-brand-1: #ff9900;
+  --vp-c-brand-2: #ffb340;
+  --vp-c-brand-3: #e07b00;
+  --vp-c-brand-soft: color-mix(in oklab, #ff9900 16%, transparent);
+
+  --reinvent-accent: #38bdf8;
+  --reinvent-accent-soft: color-mix(in oklab, #38bdf8 14%, transparent);
+
+  --vp-home-hero-name-background: linear-gradient(120deg, #ff9900 15%, #fb923c 50%, #38bdf8 100%);
+
+  --vp-button-brand-text: #111827;
+  --vp-button-brand-bg: #ff9900;
+  --vp-button-brand-hover-text: #111827;
+  --vp-button-brand-hover-bg: #ffb340;
+  --vp-button-brand-active-text: #111827;
+  --vp-button-brand-active-bg: #e07b00;
+}
+
+/* Improved reading rhythm for long-form technical notes */
+.vp-doc {
+  & h2 {
+    margin-block-start: 2.25rem;
+    padding-block-start: 1.25rem;
+    letter-spacing: -0.015em;
+  }
+
+  & h3 {
+    margin-block-start: 1.75rem;
+    letter-spacing: -0.01em;
+  }
+
+  & table {
+    display: table;
+    inline-size: 100%;
+    border-collapse: collapse;
+    margin-block: 1.25rem;
+  }
+
+  & th {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--vp-c-text-2);
+  }
+
+  & blockquote {
+    border-inline-start: 3px solid var(--vp-c-brand-1);
+    background: var(--vp-c-brand-soft);
+    padding-block: 0.6rem;
+    padding-inline: 1rem;
+    border-radius: 0 8px 8px 0;
+  }
+
+  /* Custom containers polish */
+  & .custom-block {
+    border-radius: 10px;
+    padding-block: 1rem;
+    padding-inline: 1.15rem;
+  }
+}
+
+/* Mermaid diagram container framing */
+.mermaid {
+  display: flex;
+  justify-content: center;
+  padding: 1.25rem;
+  margin-block: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--reinvent-border);
+  background: var(--reinvent-surface);
+  overflow-x: auto;
+}
+
+/* Session Metadata Header (injected above session docs) */
+.session-header {
+  margin-block-end: 1.75rem;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--reinvent-border);
+  border-radius: var(--reinvent-card-radius);
+  background: var(--reinvent-surface);
+  display: grid;
+  gap: 0.85rem;
+
+  & .session-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    font-size: 0.85rem;
+    color: var(--vp-c-text-2);
+  }
+
+  & .session-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+    border: 1px solid transparent;
+  }
+
+  & .session-badge--day {
+    background: var(--vp-c-brand-soft);
+    color: var(--vp-c-brand-1);
+    border-color: color-mix(in oklab, var(--vp-c-brand-1) 30%, transparent);
+  }
+
+  & .session-badge--track {
+    background: var(--reinvent-accent-soft);
+    color: var(--reinvent-accent);
+    border-color: color-mix(in oklab, var(--reinvent-accent) 28%, transparent);
+  }
+
+  & .session-badge--level {
+    background: var(--vp-c-bg-elv);
+    color: var(--vp-c-text-1);
+    border-color: var(--reinvent-border);
+  }
+
+  & .session-summary {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--vp-c-text-1);
+  }
+
+  & .session-footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block-start: 0.65rem;
+    border-block-start: 1px solid var(--reinvent-border);
+  }
+
+  & .session-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  & .session-tag {
+    font-size: 0.76rem;
+    font-family: var(--vp-font-family-mono);
+    padding: 0.15rem 0.55rem;
+    border-radius: 6px;
+    background: var(--vp-c-bg);
+    border: 1px solid var(--reinvent-border);
+    color: var(--vp-c-text-2);
+  }
+
+  & .raw-source-link {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--vp-c-brand-1);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+/* Session Directory & Filterable Cards */
+.session-directory {
+  margin-block: 1.75rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.directory-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--reinvent-border);
+  background: var(--reinvent-surface);
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.filter-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--vp-c-text-2);
+  margin-inline-end: 0.25rem;
+}
+
+.filter-pill {
+  appearance: none;
+  cursor: pointer;
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--vp-c-text-2);
+  background: var(--vp-c-bg);
+  border: 1px solid var(--reinvent-border);
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+
+  &:hover:not([aria-pressed='true']) {
+    color: var(--vp-c-text-1);
+    border-color: var(--vp-c-brand-1);
+  }
+
+  &[aria-pressed='true'] {
+    background: var(--vp-c-brand-soft);
+    color: var(--vp-c-brand-1);
+    border-color: var(--vp-c-brand-1);
+    font-weight: 600;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--vp-c-brand-1);
+    outline-offset: 2px;
+  }
+}
+
+.session-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+  gap: 1rem;
+}
+
+.session-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 0.65rem;
+  padding: 1.25rem;
+  border-radius: var(--reinvent-card-radius);
+  border: 1px solid var(--reinvent-border);
+  background: var(--reinvent-surface);
+  container-type: inline-size;
+  transition: border-color 160ms ease, transform 160ms ease, background-color 160ms ease;
+
+  & header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+  }
+
+  & .card-day {
+    font-weight: 600;
+    color: var(--vp-c-brand-1);
+  }
+
+  & .card-track {
+    color: var(--reinvent-accent);
+    font-weight: 500;
+  }
+
+  & h3 {
+    margin: 0;
+    font-size: 1.06rem;
+    line-height: 1.38;
+    font-weight: 650;
+    border: none;
+    padding: 0;
+  }
+
+  & a.card-link {
+    color: var(--vp-c-text-1);
+    text-decoration: none;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  & .card-summary {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--vp-c-text-2);
+  }
+
+  & footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    padding-block-start: 0.5rem;
+  }
+
+  & .card-tag {
+    font-size: 0.74rem;
+    font-family: var(--vp-font-family-mono);
+    padding: 0.14rem 0.48rem;
+    border-radius: 6px;
+    background: var(--vp-c-bg);
+    border: 1px solid var(--reinvent-border);
+    color: var(--vp-c-text-2);
+  }
+
+  &:has(a.card-link:hover) {
+    border-color: var(--vp-c-brand-1);
+    transform: translateY(-2px);
+  }
+
+  &:has(a.card-link:focus-visible) {
+    outline: 2px solid var(--vp-c-brand-1);
+    outline-offset: 2px;
+  }
+}
+
+.directory-empty {
+  padding: 2rem;
+  text-align: center;
+  border-radius: 12px;
+  border: 1px dashed var(--reinvent-border);
+  color: var(--vp-c-text-2);
+}
+
+/* Home page section wrapper for SessionDirectory */
+.home-sessions-section {
+  max-inline-size: 1152px;
+  margin-inline: auto;
+  margin-block: 2rem 3rem;
+  padding-inline: 24px;
+
+  @media (min-width: 640px) {
+    padding-inline: 48px;
+  }
+
+  @media (min-width: 960px) {
+    padding-inline: 64px;
+  }
+
+  & h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin-block: 0 0.35rem;
+  }
+
+  & .home-sessions-subtitle {
+    margin: 0 0 1.25rem;
+    color: var(--vp-c-text-2);
+    font-size: 0.96rem;
+  }
+}
+
+/* Respect reduced motion and forced colors accessibility modes */
+@media (prefers-reduced-motion: reduce) {
+  .session-card,
+  .filter-pill {
+    transition: none;
+  }
+
+  .session-card:has(a.card-link:hover) {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .session-card,
+  .session-header,
+  .filter-pill {
+    border: 1px solid CanvasText;
+  }
+
+  .filter-pill[aria-pressed='true'] {
+    outline: 2px solid Highlight;
+  }
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="AWS re:Invent 2026 Notes Logo">
+  <defs>
+    <linearGradient id="accent" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF9900" />
+      <stop offset="100%" stop-color="#FF6B00" />
+    </linearGradient>
+    <linearGradient id="accent2" x1="12" y1="52" x2="52" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#818CF8" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#131922" stroke="url(#accent)" stroke-width="2.5" />
+  <path d="M32 14L48 23V41L32 50L16 41V23L32 14Z" stroke="url(#accent)" stroke-width="2.5" stroke-linejoin="round" fill="none" />
+  <path d="M32 14V32M32 32L48 23M32 32L16 23" stroke="url(#accent2)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="32" cy="32" r="3.5" fill="#FF9900" />
+</svg>
